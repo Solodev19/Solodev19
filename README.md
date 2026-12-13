@@ -22,7 +22,9 @@ vault standards** (ERC-4626 / ERC-7540 / ERC-7575). I care about correct account
 adversarial testing, and documenting trust assumptions instead of hiding them.
 
 The two projects below are pinned on this profile; the first click above opens either
-audit report directly.
+audit report directly. Each repo's README also carries a **tool-verified results** section
+— `forge test` / `forge coverage` / `forge lint` numbers, coverage-gap inventory, and (for
+the vault) an EIP-7540/7575 interface-ID cross-verification against the Final spec text.
 
 ## Featured work
 
@@ -36,7 +38,8 @@ decay and owner-set clamps.
 - Overflow-safe, saturating fixed-point math — pathological prices cannot brick a pool
 - CREATE2 address mined and constructor-enforced to match the hook flags (`0x10C0`)
 - Rejects static-fee pools where the override would silently do nothing
-- **27 Foundry tests**: fuzzed fee clamps, extreme-price cases, and real `PoolManager` swaps
+- **29 Foundry tests** (96.4% line coverage, `forge lint` clean): fuzzed fee clamps,
+  extreme-price cases, and real `PoolManager` swaps
 
 → **[Repository](https://github.com/Solodev19/uniswap-v4-dynamic-fee-hook)** ·
 **[Audit & hardening notes](https://github.com/Solodev19/uniswap-v4-dynamic-fee-hook/blob/main/AUDIT.md)**
@@ -51,7 +54,9 @@ A fully asynchronous tokenized vault implementing **ERC-7540** on top of **ERC-4
 - `request → manager fulfill → claim` lifecycle with operators and yield reporting
 - Fee-on-transfer-safe accounting (credits only assets actually received)
 - Request cancellation, dust-safe batch fulfillment, rounding that never strands a ledger
-- **29 Foundry tests**, including 256-run fuzzers and a stateful invariant suite
+- **43 Foundry tests** (96.9% line coverage; 2 informational `forge lint` findings
+  documented in the README): 256-run fuzzers and a stateful invariant suite
+  (100 runs × 50 calls)
 
 → **[Repository](https://github.com/Solodev19/erc7540-async-vault)** ·
 **[Audit & hardening notes](https://github.com/Solodev19/erc7540-async-vault/blob/main/AUDIT.md)**
